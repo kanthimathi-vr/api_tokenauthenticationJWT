@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: drf-jwt-app
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn myproject.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: myproject.settings
+      - key: PYTHON_VERSION
+        value: 3.11
+    plan: free
+    branch: main
+    staticPublishPath: staticfiles
+    autoDeploy: true
+    disk:
+      name: sqlite-db
+      mountPath: /data
+      sizeGB: 1
+
+    # SQLite file path config
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////data/db.sqlite3
